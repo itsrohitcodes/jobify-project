@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Jobify - Home</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'jobify_app/index.css' %}">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="logo">Jobify<span>.</span></div>
+        <p class="header-tagline">Your Career Starts Here</p>
+    </header>
+
+    <!-- Main Container -->
+    <main class="container">
+
+        <!-- Left Content -->
+        <section class="hero-content">
+
+            <span class="welcome-label">WELCOME TO JOBIFY</span>
+
+            <h1>
+                Where You Meet
+                <span>Your First Job!</span>
+            </h1>
+
+            <p class="hero-description">
+                Find exciting opportunities and take
+                the first step towards your dream job.
+                Your career journey begins with the right opportunity.
+            </p>
+
+            <div class="hero-actions">
+
+                <a href="{% url 'open_signup' %}" class="btn signup-btn">
+                    Sign Up <span>&rarr;</span>
+                </a>
+
+                <a href="{% url 'open_signin' %}" class="btn signin-btn">
+                    Sign In
+                </a>
+
+            </div>
+
+            <p class="hero-note">
+                Start exploring opportunities and build your future.
+            </p>
+
+        </section>
+
+        <!-- Right Decorative Section -->
+        <section class="hero-visual">
+
+            <div class="visual-circle"></div>
+
+            <div class="main-card">
+
+                <div class="card-top">
+                    <span class="card-label">YOUR NEXT CHAPTER</span>
+                    <span class="card-icon">&#10022;</span>
+                </div>
+
+                <div class="briefcase-icon">
+                    &#128188;
+                </div>
+
+                <h2>Dream Big.<br>Work Smart.</h2>
+
+                <p>Every opportunity brings you closer to success.</p>
+
+                <div class="card-divider"></div>
+
+                <div class="card-bottom">
+                    <span>CAREER OPPORTUNITIES</span>
+                    <span class="orange-dot"></span>
+                </div>
+
+            </div>
+
+            <div class="floating-card">
+                <span class="floating-icon">&#10003;</span>
+                <div>
+                    <strong>New Beginnings</strong>
+                    <p>Your journey starts today</p>
+                </div>
+            </div>
+
+            <div class="visual-number">01</div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Jobify. All Rights Reserved.</p>
+        <p>Connecting Talent With Opportunities.</p>
+    </footer>
+
+</body>
+</html>

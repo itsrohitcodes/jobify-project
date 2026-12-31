@@ -1,0 +1,379 @@
+/* Global Styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #f5f5f5;
+    color: #171717;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Main Page Layout */
+.page-container {
+    display: flex;
+    flex: 1;
+    min-height: calc(100vh - 62px);
+}
+
+/* Left Branding Section */
+.brand-section {
+    position: relative;
+    overflow: hidden;
+    width: 48%;
+    padding: 45px 7%;
+    background-color: #111111;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    z-index: 2;
+}
+
+.logo span {
+    color: #ff7518;
+}
+
+.brand-content {
+    position: relative;
+    z-index: 2;
+    max-width: 450px;
+    margin: auto 0;
+}
+
+.welcome-label {
+    display: inline-block;
+    color: #ff7518;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 22px;
+}
+
+.brand-content h1 {
+    font-size: clamp(38px, 4.5vw, 58px);
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: -2px;
+}
+
+.brand-content h1 span {
+    display: block;
+    color: #ff7518;
+}
+
+.brand-content p {
+    margin-top: 25px;
+    max-width: 390px;
+    color: #bbbbbb;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+/* Decorative Elements */
+.brand-decoration {
+    position: absolute;
+    right: -100px;
+    bottom: 100px;
+    width: 300px;
+    height: 300px;
+    border: 1px solid rgba(255, 117, 24, 0.25);
+    border-radius: 50%;
+}
+
+.decoration-circle {
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    border: 1px solid rgba(255, 117, 24, 0.35);
+    border-radius: 50%;
+    top: 50px;
+    left: 50px;
+}
+
+.small-circle {
+    width: 100px;
+    height: 100px;
+    top: 100px;
+    left: 100px;
+    background-color: rgba(255, 117, 24, 0.08);
+}
+
+.decoration-symbol {
+    position: absolute;
+    top: 125px;
+    left: 125px;
+    color: #ff7518;
+    font-size: 30px;
+}
+
+.brand-footer {
+    position: relative;
+    z-index: 2;
+    color: #777777;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+/* Right Login Section */
+.login-section {
+    width: 52%;
+    padding: 60px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f7f7f7;
+}
+
+.container {
+    width: 100%;
+    max-width: 440px;
+    padding: 42px;
+    background-color: #ffffff;
+    border: 1px solid #eeeeee;
+    border-radius: 14px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.06);
+}
+
+/* Form Heading */
+.form-label {
+    color: #ff7518;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.form-heading h2 {
+    margin-top: 13px;
+    color: #171717;
+    font-size: 32px;
+    font-weight: 800;
+}
+
+.form-heading p {
+    margin-top: 10px;
+    margin-bottom: 32px;
+    color: #888888;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* Input Fields */
+.input-group {
+    margin-bottom: 23px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 9px;
+    color: #222222;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.input-group input {
+    width: 100%;
+    height: 49px;
+    padding: 0 15px;
+    border: 1px solid #dddddd;
+    border-radius: 7px;
+    outline: none;
+    background-color: #fafafa;
+    color: #171717;
+    font-size: 13px;
+    transition: all 0.3s ease;
+}
+
+.input-group input:focus {
+    border-color: #ff7518;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(255, 117, 24, 0.10);
+}
+
+.input-group input::placeholder {
+    color: #aaaaaa;
+}
+
+/* Form Buttons */
+.form-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.login,
+.cancel {
+    width: 100%;
+    height: 49px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.login {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background-color: #ff7518;
+    border: 2px solid #ff7518;
+    color: #ffffff;
+}
+
+.login:hover {
+    background-color: #e96108;
+    border-color: #e96108;
+    transform: translateY(-2px);
+}
+
+.cancel {
+    background-color: #ffffff;
+    border: 1px solid #222222;
+    color: #222222;
+}
+
+.cancel:hover {
+    background-color: #171717;
+    color: #ffffff;
+}
+
+/* Form Links */
+.form-links {
+    margin-top: 28px;
+    padding-top: 23px;
+    border-top: 1px solid #eeeeee;
+    text-align: center;
+}
+
+.form-links p {
+    color: #777777;
+    font-size: 13px;
+}
+
+.form-links a {
+    color: #ff7518;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.form-links a:hover {
+    color: #e96108;
+    text-decoration: underline;
+}
+
+.home-link {
+    display: inline-block;
+    margin-top: 22px;
+    color: #333333 !important;
+    font-size: 12px;
+}
+
+.home-link:hover {
+    color: #ff7518 !important;
+}
+
+/* Footer */
+footer {
+    padding: 20px;
+    background-color: #111111;
+    text-align: center;
+}
+
+footer p {
+    color: #aaaaaa;
+    font-size: 12px;
+}
+
+/* Responsive Design */
+@media (max-width: 900px) {
+
+    .brand-section {
+        padding: 35px 5%;
+    }
+
+    .login-section {
+        padding: 40px 5%;
+    }
+
+    .container {
+        padding: 32px;
+    }
+
+    .brand-content h1 {
+        font-size: 40px;
+    }
+}
+
+@media (max-width: 650px) {
+
+    .page-container {
+        flex-direction: column;
+    }
+
+    .brand-section {
+        width: 100%;
+        min-height: 300px;
+        padding: 30px 7%;
+    }
+
+    .brand-content {
+        margin: 45px 0;
+    }
+
+    .brand-content h1 {
+        font-size: 38px;
+    }
+
+    .brand-content p {
+        font-size: 14px;
+    }
+
+    .brand-decoration {
+        right: -150px;
+        bottom: -120px;
+    }
+
+    .brand-footer {
+        margin-bottom: 5px;
+    }
+
+    .login-section {
+        width: 100%;
+        padding: 45px 6%;
+    }
+
+    .container {
+        max-width: 480px;
+        padding: 30px 25px;
+    }
+
+    .form-heading h2 {
+        font-size: 28px;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .brand-content h1 {
+        font-size: 32px;
+    }
+
+    .container {
+        padding: 25px 20px;
+    }
+}

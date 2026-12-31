@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sign In - Jobify</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'jobify_app/signin.css' %}">
+</head>
+
+<body>
+
+    <!-- Main Container -->
+    <main class="page-container">
+
+        <!-- Left Branding Section -->
+        <section class="brand-section">
+
+            <div class="logo">Jobify<span>.</span></div>
+
+            <div class="brand-content">
+
+                <span class="welcome-label">WELCOME BACK</span>
+
+                <h1>
+                    Your Career.
+                    <span>Your Future.</span>
+                </h1>
+
+                <p>
+                    Welcome back to Jobify!
+                    Sign in to continue exploring opportunities
+                    and take the next step in your career journey.
+                </p>
+
+            </div>
+
+            <div class="brand-decoration">
+                <div class="decoration-circle"></div>
+                <div class="decoration-circle small-circle"></div>
+                <span class="decoration-symbol">&#10022;</span>
+            </div>
+
+            <div class="brand-footer">
+                YOUR JOURNEY STARTS HERE.
+            </div>
+
+        </section>
+
+        <!-- Right Login Section -->
+        <section class="login-section">
+
+            <div class="container">
+
+                <div class="form-heading">
+
+                    <span class="form-label">ACCOUNT ACCESS</span>
+
+                    <h2>Sign In Below</h2>
+
+                    <p>Enter your credentials to access your account.</p>
+
+                </div>
+
+                <form action="{% url 'signin' %}" method="POST">
+
+                    {% csrf_token %}
+
+                    <div class="input-group">
+                        <label for="username">Username</label>
+                        <input
+                            type="text"
+                            name="username"
+                            id="username"
+                            placeholder="Enter your username"
+                            required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="password">Password</label>
+                        <input
+                            type="password"
+                            name="password"
+                            id="password"
+                            placeholder="Enter your password"
+                            required>
+                    </div>
+
+                    <div class="form-buttons">
+
+                        <button type="submit" class="login">
+                            Sign In <span>&rarr;</span>
+                        </button>
+
+                        <button type="reset" class="cancel">
+                            Cancel
+                        </button>
+
+                    </div>
+
+                </form>
+
+                <div class="form-links">
+
+                    <p>
+                        New User?
+                        <a href="{% url 'open_signup' %}">Create an Account</a>
+                    </p>
+
+                    <a href="{% url 'index' %}" class="home-link">
+                        &larr; Back to Home
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Jobify. All Rights Reserved.</p>
+        <p>Connecting Talent With Opportunities.</p>
+    </footer>
+
+</body>
+</html>

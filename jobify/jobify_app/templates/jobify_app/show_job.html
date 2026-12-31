@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Job Notifications | Jobify</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'jobify_app/show_job.css' %}">
+</head>
+
+<body>
+
+    <div class="page-container">
+
+        <!-- Page Header -->
+        <header class="page-header">
+
+            <div class="header-content">
+
+                <h3 class="brand">JOBIFY <span>ADMINISTRATION</span></h3>
+
+                <p class="eyebrow">JOB MANAGEMENT</p>
+
+                <h1>Hello, Admin! 👋</h1>
+
+                <p class="page-description">
+                    Admin panel to view, update, delete, and inspect all posted job notifications.
+                </p>
+
+            </div>
+
+        </header>
+
+        <!-- Navigation Buttons -->
+        <main class="main-content">
+
+            <div class="navigation-section">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">DASHBOARD</p>
+                        <h2>Manage Job Notifications</h2>
+                        <p>Manage all your published job opportunities here.</p>
+                    </div>
+                </div>
+
+                <div class="navigation-buttons">
+
+                    <a href="{% url 'open_add_job' %}" class="btn btn-primary">
+                        + POST NEW JOB
+                    </a>
+
+                    <a href="{% url 'admin_home' %}" class="btn btn-secondary">
+                        ADMIN DASHBOARD
+                    </a>
+
+                    <a href="{% url 'signout' %}" class="btn btn-logout">
+                        LOG OUT
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- Job Notifications Table -->
+            <div class="table-container">
+
+                <div class="table-heading">
+                    <h2>Posted Job Listings</h2>
+                    <p>Review and manage your job notifications.</p>
+                </div>
+
+                <div class="table-scroll">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Job Title & Company</th>
+                                <th>Logo</th>
+                                <th>Role & Skills</th>
+                                <th>Location & Type</th>
+                                <th>Experience & Openings</th>
+                                <th>Salary Package</th>
+                                <th>Deadline & Status</th>
+                                <th>Operations</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            {% for job in jobs %}
+
+                            <tr>
+
+                                <!-- Job Title and Company -->
+                                <td class="job-title-cell">
+                                    <strong>{{ job.job_title }}</strong>
+                                    <span>{{ job.company_name }}</span>
+                                </td>
+
+                                <!-- Company Logo -->
+                                <td class="logo-cell">
+
+                                    {% if job.company_logo %}
+
+                                    <img src="{{ job.company_logo }}"
+                                        class="logo-thumb"
+                                        alt="{{ job.company_name }} logo">
+
+                                    {% else %}
+
+                                    <span class="no-logo">No Logo</span>
+
+                                    {% endif %}
+
+                                </td>
+
+                                <!-- Job Role and Skills -->
+                                <td class="role-cell">
+                                    <strong>{{ job.job_role }}</strong>
+
+                                    <small>
+                                        Skills: {{ job.required_skills|truncatechars:45 }}
+                                    </small>
+                                </td>
+
+                                <!-- Location and Employment Type -->
+                                <td class="location-cell">
+                                    {{ job.job_location }}
+
+                                    <span class="employment-type">
+                                        {{ job.employment_type }}
+                                    </span>
+                                </td>
+
+                                <!-- Experience and Openings -->
+                                <td>
+                                    {{ job.experience_required }}
+
+                                    <small>
+                                        {{ job.number_of_openings }}
+                                        opening{{ job.number_of_openings|pluralize }}
+                                    </small>
+                                </td>
+
+                                <!-- Salary -->
+                                <td class="salary-cell">
+                                    {{ job.salary_package }}
+                                </td>
+
+                                <!-- Deadline and Status -->
+                                <td class="deadline-cell">
+                                    <small>
+                                        {{ job.application_deadline|default:"Ongoing" }}
+                                    </small>
+
+                                    <span class="job-status">
+                                        {{ job.job_status }}
+                                    </span>
+                                </td>
+
+                                <!-- Job Operations -->
+                                <td class="operations-cell">
+
+                                    <!-- Update Job -->
+                                    <a href="{% url 'open_update_job' job.id %}" class="action-btn update-btn">
+                                        Update Job
+                                    </a>
+
+                                    <!-- Delete Job -->
+                                    <a href="{% url 'delete_job' job.id %}" class="action-btn delete-btn"
+                                        onclick="return confirm('Are you sure you want to delete this job?');">
+                                        Delete Job
+                                    </a>
+
+                                    <!-- View Job Details -->
+                                    <a href="{% url 'view_job' job.id %}" class="action-btn view-btn">
+                                        View / Manage
+                                    </a>
+
+                                    <!-- Apply Link -->
+                                    {% if job.apply_link %}
+
+                                    <a href="{{ job.apply_link }}"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="action-btn apply-btn">
+                                        Apply Link
+                                    </a>
+
+                                    {% endif %}
+
+                                </td>
+
+                            </tr>
+
+                            {% empty %}
+
+                            <tr>
+                                <td colspan="8" class="empty-message">
+
+                                    <div class="empty-icon">▤</div>
+
+                                    <h3>No Job Notifications Found!</h3>
+
+                                    <p>You have not posted any jobs yet.</p>
+
+                                    <a href="{% url 'open_add_job' %}" class="btn btn-primary">
+                                        Post Your First Job
+                                    </a>
+
+                                </td>
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </main>
+
+        <footer class="page-footer">
+            <p>© 2026 Jobify. All Rights Reserved.</p>
+            <p>Connecting Talent With Opportunities.</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>

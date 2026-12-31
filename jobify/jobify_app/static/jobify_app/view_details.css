@@ -1,0 +1,500 @@
+/* GLOBAL STYLING */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f7f7f7;
+    color: #171717;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* HEADER AND NAVIGATION */
+.top-header {
+    background-color: #111111;
+    color: #ffffff;
+    padding: 20px 5%;
+}
+
+.nav-bar {
+    max-width: 1450px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.brand-section h2 {
+    font-size: 29px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.brand-section h2 span {
+    color: #ff7518;
+}
+
+.brand-section p {
+    font-size: 11px;
+    color: #aaaaaa;
+}
+
+.page-heading h3 {
+    font-size: 19px;
+}
+
+.page-heading small {
+    color: #aaaaaa;
+    font-size: 12px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-wrap: wrap;
+}
+
+.btn-nav,
+.logout-btn {
+    padding: 9px 13px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.btn-nav {
+    color: #ffffff;
+    border: 1px solid #555555;
+}
+
+.btn-nav:hover {
+    background-color: #ff7518;
+    border-color: #ff7518;
+}
+
+.logout-btn {
+    background-color: #ff7518;
+    color: #ffffff;
+}
+
+.logout-btn:hover {
+    background-color: #e85e00;
+}
+
+/* MAIN CONTAINER */
+.main-container {
+    max-width: 1100px;
+    width: 90%;
+    margin: 35px auto 55px;
+}
+
+/* JOB DETAILS CARD */
+.details-card {
+    background-color: #ffffff;
+    padding: 32px;
+    border: 1px solid #e8e8e8;
+    border-radius: 12px;
+    box-shadow: 0 5px 22px rgba(0, 0, 0, 0.05);
+}
+
+/* JOB HEADER */
+.job-header {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid #eeeeee;
+    margin-bottom: 28px;
+}
+
+.company-logo {
+    width: 90px;
+    height: 90px;
+    object-fit: cover;
+    border: 1px solid #eeeeee;
+    border-radius: 10px;
+    padding: 5px;
+}
+
+.job-heading h1 {
+    font-size: 27px;
+    line-height: 1.3;
+    color: #111111;
+    margin-bottom: 5px;
+}
+
+.job-heading h3 {
+    color: #ff7518;
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.section-label {
+    display: inline-block;
+    color: #ff7518;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 6px;
+}
+
+.job-badges {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* BADGES */
+.badge {
+    display: inline-block;
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.badge-active {
+    background-color: #e7f7ec;
+    color: #198754;
+}
+
+.badge-closed {
+    background-color: #ffe8e8;
+    color: #d62828;
+}
+
+.badge-fulltime {
+    background-color: #fff0e6;
+    color: #e85e00;
+}
+
+.badge-internship {
+    background-color: #fff0e6;
+    color: #e85e00;
+}
+
+.badge-parttime {
+    background-color: #eeeeee;
+    color: #444444;
+}
+
+/* SECTION HEADINGS */
+.section-title {
+    margin-bottom: 20px;
+}
+
+.section-title h3 {
+    font-size: 21px;
+    color: #111111;
+}
+
+.section-title p {
+    font-size: 13px;
+    color: #777777;
+}
+
+/* JOB INFORMATION GRID */
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 28px;
+}
+
+.detail-item {
+    background-color: #fafafa;
+    padding: 14px 16px;
+    border: 1px solid #eeeeee;
+    border-radius: 7px;
+}
+
+.detail-label {
+    display: block;
+    color: #777777;
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.detail-item strong {
+    display: block;
+    color: #222222;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.salary-value {
+    color: #e85e00 !important;
+}
+
+.official-link {
+    color: #e85e00;
+    font-weight: 700;
+}
+
+.official-link:hover {
+    text-decoration: underline;
+}
+
+/* CONTENT SECTIONS */
+.content-section {
+    margin-top: 27px;
+}
+
+.content-section h3 {
+    font-size: 18px;
+    margin-bottom: 12px;
+    color: #111111;
+}
+
+.content-box {
+    background-color: #fafafa;
+    padding: 18px;
+    border: 1px solid #eeeeee;
+    border-radius: 7px;
+    font-size: 13px;
+    color: #444444;
+    overflow-wrap: anywhere;
+}
+
+.description-box {
+    white-space: pre-line;
+    line-height: 1.8;
+}
+
+/* ACTION SECTION */
+.action-section {
+    margin-top: 32px;
+    padding: 25px;
+    background-color: #fff8f2;
+    border: 1px solid #ffe2cc;
+    border-radius: 9px;
+}
+
+.action-section h3 {
+    font-size: 20px;
+    color: #111111;
+    margin-bottom: 5px;
+}
+
+.action-section p {
+    color: #777777;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.action-buttons {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-block;
+    padding: 11px 18px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.btn-apply {
+    background-color: #ff7518;
+    color: #ffffff;
+}
+
+.btn-apply:hover {
+    background-color: #e85e00;
+}
+
+.btn-save {
+    background-color: #111111;
+    color: #ffffff;
+}
+
+.btn-save:hover {
+    background-color: #333333;
+}
+
+.btn-company {
+    background-color: #555555;
+    color: #ffffff;
+}
+
+.btn-company:hover {
+    background-color: #333333;
+}
+
+.action-status {
+    display: inline-block;
+    padding: 10px 15px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.applied-status {
+    background-color: #eeeeee;
+    color: #555555;
+}
+
+.saved-status {
+    background-color: #e7f7ec;
+    color: #198754;
+}
+
+.closed-status {
+    background-color: #ffe8e8;
+    color: #d62828;
+}
+
+/* RELATED SPECIALIZATIONS */
+.related-section {
+    background-color: #ffffff;
+    margin-top: 28px;
+    padding: 27px;
+    border: 1px solid #e8e8e8;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.04);
+}
+
+.related-table-container {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #eeeeee;
+    border-radius: 7px;
+}
+
+.related-table {
+    width: 100%;
+    min-width: 600px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.related-table thead {
+    background-color: #111111;
+    color: #ffffff;
+}
+
+.related-table th {
+    padding: 13px;
+    font-size: 12px;
+}
+
+.related-table td {
+    padding: 13px;
+    font-size: 12px;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.related-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.related-table tbody tr:hover {
+    background-color: #fffaf6;
+}
+
+.related-salary {
+    color: #e85e00;
+    font-weight: 700;
+}
+
+/* FOOTER */
+.footer {
+    background-color: #111111;
+    color: #aaaaaa;
+    text-align: center;
+    padding: 18px;
+    font-size: 12px;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 1000px) {
+
+    .nav-bar {
+        flex-wrap: wrap;
+    }
+
+    .nav-links {
+        width: 100%;
+    }
+
+}
+
+
+@media (max-width: 650px) {
+
+    .top-header {
+        padding: 20px 5%;
+    }
+
+    .nav-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .nav-links {
+        gap: 8px;
+    }
+
+    .btn-nav,
+    .logout-btn {
+        flex: 1;
+        text-align: center;
+    }
+
+    .main-container {
+        width: 92%;
+        margin-top: 22px;
+    }
+
+    .details-card {
+        padding: 20px 15px;
+    }
+
+    .job-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .job-heading h1 {
+        font-size: 23px;
+    }
+
+    .details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .action-section {
+        padding: 18px 14px;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .action-buttons .btn,
+    .action-buttons .action-status {
+        text-align: center;
+    }
+
+    .related-section {
+        padding: 20px 14px;
+    }
+
+}

@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ job.job_title }} | {{ job.company_name }}</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'jobify_app/view_details.css' %}">
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <header class="top-header">
+
+        <div class="nav-bar">
+
+            <div class="brand-section">
+                <h2>Jobify<span>.</span></h2>
+                <p>Your Career. Your Future.</p>
+            </div>
+
+            <div class="page-heading">
+                <h3>Job Details</h3>
+                <small>Logged in as: {{ username }}</small>
+            </div>
+
+            <nav class="nav-links">
+
+                <a href="{% url 'jobseeker_home' username=username %}" class="btn-nav">
+                    Back to Jobs
+                </a>
+
+                <a href="{% url 'saved_jobs' username=username %}" class="btn-nav">
+                    Saved Jobs
+                </a>
+
+                <a href="{% url 'application_history' username=username %}" class="btn-nav">
+                    My Applications
+                </a>
+
+                <a href="{% url 'signout' %}" class="logout-btn">
+                    Log Out
+                </a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <!-- MAIN CONTAINER -->
+    <main class="main-container">
+
+        <!-- JOB DETAILS CARD -->
+        <section class="details-card">
+
+            <!-- JOB HEADER -->
+            <div class="job-header">
+
+                {% if job.company_logo %}
+
+                    <img
+                        src="{{ job.company_logo }}"
+                        alt="{{ job.company_name }} Logo"
+                        class="company-logo"
+                    >
+
+                {% endif %}
+
+                <div class="job-heading">
+
+                    <span class="section-label">JOB OPPORTUNITY</span>
+
+                    <h1>{{ job.job_title }}</h1>
+
+                    <h3>{{ job.company_name }}</h3>
+
+                    <div class="job-badges">
+
+                        <!-- JOB STATUS -->
+                        <span class="badge
+                            {% if job.job_status == 'Active' %}
+                                badge-active
+                            {% else %}
+                                badge-closed
+                            {% endif %}">
+
+                            {{ job.job_status }}
+
+                        </span>
+
+
+                        <!-- EMPLOYMENT TYPE -->
+                        <span class="badge
+                            {% if job.employment_type == 'Full-Time' %}
+                                badge-fulltime
+                            {% elif job.employment_type == 'Internship' %}
+                                badge-internship
+                            {% else %}
+                                badge-parttime
+                            {% endif %}">
+
+                            {{ job.employment_type }}
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- JOB INFORMATION -->
+            <div class="section-title">
+                <h3>Job Information</h3>
+                <p>Important information about this opportunity.</p>
+            </div>
+
+
+            <div class="details-grid">
+
+                <div class="detail-item">
+                    <span class="detail-label">Job Role</span>
+                    <strong>{{ job.job_role }}</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">Company Name</span>
+                    <strong>{{ job.company_name }}</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">Job Location</span>
+                    <strong>{{ job.job_location }}</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">Employment Type</span>
+                    <strong>{{ job.employment_type }}</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">Salary / Package</span>
+                    <strong class="salary-value">{{ job.salary_package }}</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">Experience Required</span>
+                    <strong>{{ job.experience_required }}</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">Number of Openings</span>
+                    <strong>
+                        {{ job.number_of_openings }}
+                        opening{{ job.number_of_openings|pluralize }}
+                    </strong>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">Application Deadline</span>
+                    <strong>
+                        {{ job.application_deadline|default:"Ongoing / Rolling" }}
+                    </strong>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">Job Posted Date</span>
+                    <strong>{{ job.posted_date|date:"F d, Y" }}</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">Official Apply Link</span>
+
+                    <strong>
+                        {% if job.apply_link %}
+
+                            <a href="{{ job.apply_link }}"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="official-link">
+                                Visit Application Link
+                            </a>
+
+                        {% else %}
+
+                            Not Provided
+
+                        {% endif %}
+                    </strong>
+                </div>
+
+            </div>
+
+
+            <!-- REQUIRED SKILLS -->
+            <div class="content-section">
+
+                <h3>Required Skills</h3>
+
+                <div class="content-box">
+                    {{ job.required_skills }}
+                </div>
+
+            </div>
+
+
+            <!-- JOB DESCRIPTION -->
+            <div class="content-section">
+
+                <h3>Full Job Description</h3>
+
+                <div class="content-box description-box">
+                    {{ job.job_description }}
+                </div>
+
+            </div>
+
+
+            <!-- APPLICATION AND BOOKMARK ACTIONS -->
+            <div class="action-section">
+
+                <h3>Interested in this Opportunity?</h3>
+
+                <p>
+                    Take the next step in your career by applying
+                    or saving this job for later.
+                </p>
+
+                <div class="action-buttons">
+
+                    <!-- APPLY JOB -->
+                    {% if is_applied %}
+
+                        <span class="action-status applied-status">
+                            Already Applied
+                        </span>
+
+                    {% elif job.job_status == 'Active' %}
+
+                        <a href="{% url 'apply_job' job.id username %}"
+                           class="btn btn-apply">
+                            Apply for this Job
+                        </a>
+
+                    {% else %}
+
+                        <span class="action-status closed-status">
+                            Applications Closed
+                        </span>
+
+                    {% endif %}
+
+
+                    <!-- SAVE JOB -->
+                    {% if is_saved %}
+
+                        <span class="action-status saved-status">
+                            Bookmarked in Saved Jobs
+                        </span>
+
+                    {% else %}
+
+                        <a href="{% url 'save_job' job.id username %}"
+                           class="btn btn-save">
+                            Save / Bookmark Job
+                        </a>
+
+                    {% endif %}
+
+
+                    <!-- COMPANY PORTAL -->
+                    {% if job.apply_link and job.apply_link != '#' %}
+
+                        <a href="{{ job.apply_link }}"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="btn btn-company">
+                            Visit Company Portal
+                        </a>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RELATED SPECIALIZATIONS -->
+        {% if itemList %}
+
+            <section class="related-section">
+
+                <div class="section-title">
+                    <span class="section-label">EXPLORE MORE</span>
+                    <h3>Related Specializations</h3>
+                    <p>Explore additional specialization details.</p>
+                </div>
+
+
+                <div class="related-table-container">
+
+                    <table class="related-table">
+
+                        <thead>
+                            <tr>
+                                <th>Specialization</th>
+                                <th>Details</th>
+                                <th>Salary</th>
+                                <th>Remote</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for item in itemList %}
+
+                                <tr>
+
+                                    <td>
+                                        <strong>{{ item.name }}</strong>
+                                    </td>
+
+                                    <td>{{ item.description }}</td>
+
+                                    <td class="related-salary">
+                                        ₹{{ item.price }}
+                                    </td>
+
+                                    <td>
+                                        {{ item.vegeterian|yesno:"Yes,No" }}
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        {% endif %}
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>© 2026 Jobify. All Rights Reserved.</p>
+        <p>Connecting Talent With Opportunities.</p>
+    </footer>
+
+</body>
+</html>

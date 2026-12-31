@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Jobseeker Dashboard - Jobify</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'jobify_app/jobseeker.css' %}">
+</head>
+
+<body>
+
+    <!-- HEADER SECTION -->
+    <header class="top-header">
+
+        <div class="header-content">
+
+            <div class="brand">
+                <h2>Jobify<span>.</span></h2>
+                <p>Your Career. Your Future.</p>
+            </div>
+
+            <div class="welcome-section">
+                <h2>Welcome, {{ username }}!</h2>
+                <p>Explore live job alerts and track your career opportunities.</p>
+            </div>
+
+            <div class="header-buttons">
+
+                <a href="{% url 'saved_jobs' username=username %}" class="dashboard-btn">
+                    Saved Jobs
+                </a>
+
+                <a href="{% url 'application_history' username=username %}" class="dashboard-btn">
+                    My Applications
+                </a>
+
+                <a href="{% url 'signout' %}" class="logout-btn">
+                    Log Out
+                </a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <main class="main-container">
+
+        <!-- PAGE INTRODUCTION -->
+        <section class="page-intro">
+
+            <span class="intro-label">JOBSEEKER DASHBOARD</span>
+
+            <h1>Find Your Next <span>Opportunity.</span></h1>
+
+            <p>
+                Discover job opportunities, explore companies, and take the next
+                step towards building your career.
+            </p>
+
+        </section>
+
+
+        <!-- SEARCH AND FILTER SECTION -->
+        <section class="search-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">FIND YOUR MATCH</span>
+                    <h3>Search & Filter Jobs</h3>
+                    <p>Use the filters below to find suitable opportunities.</p>
+                </div>
+            </div>
+
+            <form method="GET" action="{% url 'jobseeker_home' username=username %}">
+
+                <div class="search-grid">
+
+                    <!-- Search Title / Company -->
+                    <div class="form-group">
+
+                        <label for="search">Search Title / Company</label>
+
+                        <input
+                            type="text"
+                            name="q"
+                            id="search"
+                            placeholder="e.g. Python, Infosys, Frontend..."
+                            value="{{ request.GET.q }}"
+                        >
+
+                    </div>
+
+
+                    <!-- Location -->
+                    <div class="form-group">
+
+                        <label for="location">Location</label>
+
+                        <input
+                            type="text"
+                            name="location"
+                            id="location"
+                            placeholder="e.g. Bangalore, Remote, Pune..."
+                            value="{{ request.GET.location }}"
+                        >
+
+                    </div>
+
+
+                    <!-- Required Skills -->
+                    <div class="form-group">
+
+                        <label for="skills">Required Skills</label>
+
+                        <input
+                            type="text"
+                            name="skills"
+                            id="skills"
+                            placeholder="e.g. Django, SQL, React..."
+                            value="{{ request.GET.skills }}"
+                        >
+
+                    </div>
+
+
+                    <!-- Experience -->
+                    <div class="form-group">
+
+                        <label for="experience">Experience</label>
+
+                        <input
+                            type="text"
+                            name="experience"
+                            id="experience"
+                            placeholder="e.g. 0-2 years, 3+ years..."
+                            value="{{ request.GET.experience }}"
+                        >
+
+                    </div>
+
+
+                    <!-- Employment Type -->
+                    <div class="form-group full-width">
+
+                        <label for="employment_type">Employment Type</label>
+
+                        <select name="employment_type" id="employment_type">
+
+                            <option value="">All Employment Types</option>
+
+                            <option value="Full-Time"
+                                {% if request.GET.employment_type == "Full-Time" %}selected{% endif %}>
+                                Full-Time
+                            </option>
+
+                            <option value="Part-Time"
+                                {% if request.GET.employment_type == "Part-Time" %}selected{% endif %}>
+                                Part-Time
+                            </option>
+
+                            <option value="Internship"
+                                {% if request.GET.employment_type == "Internship" %}selected{% endif %}>
+                                Internship
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <button type="submit" class="search-btn">
+                    Search Jobs
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- LATEST JOB NOTIFICATIONS -->
+        <section class="jobs-section">
+
+            <div class="jobs-heading">
+
+                <div>
+                    <span class="section-label">EXPLORE OPPORTUNITIES</span>
+                    <h3>Latest Job Notifications</h3>
+                    <p>Browse the latest opportunities posted on Jobify.</p>
+                </div>
+
+                <div class="job-count">
+                    {{ job|length }} Jobs
+                </div>
+
+            </div>
+
+
+            <div class="table-container">
+
+                <table class="jobs-table">
+
+                    <!-- TABLE HEADER -->
+                    <thead>
+
+                        <tr>
+                            <th>Job Title & Company</th>
+                            <th>Logo</th>
+                            <th>Role & Skills</th>
+                            <th>Location & Type</th>
+                            <th>Experience & Salary</th>
+                            <th>Deadline & Status</th>
+                            <th>Operations</th>
+                        </tr>
+
+                    </thead>
+
+
+                    <!-- TABLE BODY -->
+                    <tbody>
+
+                        {% for item in job %}
+
+                        <tr>
+
+                            <!-- JOB TITLE & COMPANY -->
+                            <td class="job-info">
+
+                                <strong>{{ item.job_title }}</strong>
+
+                                <span class="company-name">
+                                    {{ item.company_name }}
+                                </span>
+
+                            </td>
+
+
+                            <!-- COMPANY LOGO -->
+                            <td class="logo-cell">
+
+                                {% if item.company_logo %}
+
+                                    <img
+                                        src="{{ item.company_logo }}"
+                                        alt="{{ item.company_name }} Logo"
+                                        class="company-logo"
+                                    >
+
+                                {% else %}
+
+                                    <span class="no-logo">
+                                        No Logo
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- ROLE & REQUIRED SKILLS -->
+                            <td>
+
+                                <strong>{{ item.job_role }}</strong>
+
+                                <small class="skills">
+                                    Skills: {{ item.required_skills|truncatechars:45 }}
+                                </small>
+
+                            </td>
+
+
+                            <!-- LOCATION & EMPLOYMENT TYPE -->
+                            <td>
+
+                                <span>{{ item.job_location }}</span>
+
+                                <span class="job-type">
+                                    {{ item.employment_type }}
+                                </span>
+
+                            </td>
+
+
+                            <!-- EXPERIENCE & SALARY -->
+                            <td>
+
+                                <span>{{ item.experience_required }}</span>
+
+                                <strong class="salary">
+                                    {{ item.salary_package }}
+                                </strong>
+
+                            </td>
+
+
+                            <!-- DEADLINE & STATUS -->
+                            <td>
+
+                                <span class="deadline">
+                                    {{ item.application_deadline|date:"M. d, Y"|default:"Ongoing" }}
+                                </span>
+
+                                {% if item.job_status == "Active" %}
+
+                                    <span class="status-badge status-active">
+                                        {{ item.job_status }}
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="status-badge status-closed">
+                                        {{ item.job_status }}
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- OPERATIONS -->
+                            <td class="operations">
+
+                                <!-- VIEW DETAILS -->
+                                <a
+                                    href="{% url 'job_details' item.id username %}"
+                                    class="view-btn">
+                                    View Details
+                                </a>
+
+
+                                <!-- SAVE JOB -->
+                                {% if item.id in saved_job_ids %}
+
+                                    <span class="saved-btn">
+                                        Saved
+                                    </span>
+
+                                {% else %}
+
+                                    <a
+                                        href="{% url 'save_job' item.id username %}"
+                                        class="save-btn">
+                                        Save Job
+                                    </a>
+
+                                {% endif %}
+
+
+                                <!-- APPLY JOB -->
+                                {% if item.id in applied_job_ids %}
+
+                                    <span class="applied-btn">
+                                        Applied
+                                    </span>
+
+                                {% else %}
+
+                                    <a
+                                        href="{% url 'apply_job' item.id username %}"
+                                        class="apply-btn">
+                                        Apply Now
+                                    </a>
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+
+                        <!-- NO JOBS AVAILABLE -->
+                        {% empty %}
+
+                        <tr>
+
+                            <td colspan="7" class="no-jobs">
+
+                                <div class="empty-state">
+
+                                    <h3>No Jobs Found</h3>
+
+                                    <p>
+                                        No job notifications matched your criteria.
+                                        Try adjusting your search filters.
+                                    </p>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- LIVE JOBS FROM ARBEITNOW -->
+        <section class="jobs-section">
+            <div class="jobs-heading">
+                <div>
+                    <span class="section-label">LIVE EXTERNAL JOBS</span>
+                    <h3>Arbeitnow Job Board</h3>
+                    <p>Jobs fetched directly from the Arbeitnow public API.</p>
+                </div>
+                <div class="job-count">
+                    {{ live_jobs|length }} Live Jobs
+                </div>
+            </div>
+
+            {% if live_jobs_error %}
+                <p class="no-jobs">{{ live_jobs_error }}</p>
+            {% elif live_jobs %}
+                <div class="table-container">
+                    <table class="jobs-table">
+                        <thead>
+                            <tr>
+                                <th>Job Title & Company</th>
+                                <th>Location</th>
+                                <th>Role & Skills</th>
+                                <th>Employment Type</th>
+                                <th>Posted</th>
+                                <th>Operations</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in live_jobs %}
+                            <tr>
+                                <td class="job-info">
+                                    <strong>{{ item.job_title }}</strong>
+                                    <span class="company-name">{{ item.company_name }}</span>
+                                </td>
+                                <td>{{ item.job_location }}</td>
+                                <td>
+                                    <strong>{{ item.job_role }}</strong>
+                                    <small class="skills">Skills: {{ item.required_skills|truncatechars:45 }}</small>
+                                </td>
+                                <td><span class="job-type">{{ item.employment_type }}</span></td>
+                                <td>{{ item.posted_date|slice:":10" }}</td>
+                                <td class="operations">
+                                    {% if item.apply_link %}
+                                    <a href="{{ item.apply_link }}" target="_blank" rel="noopener noreferrer" class="apply-btn">
+                                        Apply on Arbeitnow
+                                    </a>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p class="no-jobs">No live jobs matched your filters.</p>
+            {% endif %}
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>© 2026 Jobify. All Rights Reserved.</p>
+        <p>Connecting Talent With Opportunities.</p>
+    </footer>
+
+    {% include "jobify_app/chatbot_widget.html" with chat_role="Jobseeker" chat_welcome="Welcome to your Jobify job assistant. Ask me to find jobs, check your saved jobs or applications, or get career guidance." %}
+
+</body>
+</html>

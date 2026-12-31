@@ -1,0 +1,271 @@
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f7f7f7;
+    color: #111111;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+.header {
+    background-color: #111111;
+    color: #ffffff;
+    padding: 55px 20px 65px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.header::before {
+    content: "";
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    border: 35px solid rgba(255, 117, 24, 0.12);
+    border-radius: 50%;
+    top: -130px;
+    right: -60px;
+}
+
+.header-content {
+    position: relative;
+    z-index: 1;
+}
+
+.logo {
+    font-size: 27px;
+    letter-spacing: 2px;
+    margin-bottom: 35px;
+}
+
+.logo span {
+    color: #ff7518;
+}
+
+.admin-label {
+    color: #ff7518;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.header h1 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.welcome-text {
+    color: #cccccc;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.welcome-text strong {
+    color: #ffffff;
+}
+
+/* Main Container */
+.container {
+    width: 90%;
+    max-width: 850px;
+    margin: -30px auto 50px;
+    padding: 35px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    position: relative;
+    z-index: 2;
+    flex: 1;
+}
+
+.dashboard-heading {
+    margin-bottom: 30px;
+}
+
+.section-label {
+    color: #ff7518;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.dashboard-heading h2 {
+    font-size: 25px;
+    margin: 10px 0;
+}
+
+.dashboard-heading p {
+    color: #777777;
+    font-size: 14px;
+}
+
+/* Dashboard Action Buttons */
+.dashboard-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.dashboard-btn {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 20px;
+    border: 1px solid #eeeeee;
+    border-radius: 9px;
+    background-color: #ffffff;
+    color: #111111;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.dashboard-btn:hover {
+    border-color: #ff7518;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(255, 117, 24, 0.10);
+}
+
+.btn-icon {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #fff0e6;
+    color: #ff7518;
+    border-radius: 9px;
+    font-size: 27px;
+    font-weight: bold;
+}
+
+.btn-content {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    flex: 1;
+}
+
+.btn-content strong {
+    font-size: 16px;
+}
+
+.btn-content small {
+    color: #777777;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.arrow {
+    color: #ff7518;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+/* Logout */
+.logout-section {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 30px;
+    padding-top: 22px;
+    border-top: 1px solid #eeeeee;
+}
+
+.logout-btn {
+    display: inline-block;
+    background-color: #111111;
+    color: #ffffff;
+    padding: 12px 25px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+.logout-btn span {
+    color: #ff7518;
+    margin-left: 8px;
+}
+
+.logout-btn:hover {
+    background-color: #ff7518;
+}
+
+.logout-btn:hover span {
+    color: #ffffff;
+}
+
+/* Footer */
+footer {
+    background-color: #111111;
+    color: #aaaaaa;
+    text-align: center;
+    padding: 20px;
+    font-size: 13px;
+    margin-top: auto;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+
+    .header {
+        padding: 40px 15px 55px;
+    }
+
+    .logo {
+        margin-bottom: 28px;
+    }
+
+    .header h1 {
+        font-size: 29px;
+    }
+
+    .container {
+        width: 92%;
+        padding: 22px 17px;
+        margin-top: -25px;
+    }
+
+    .dashboard-heading h2 {
+        font-size: 22px;
+    }
+
+    .dashboard-btn {
+        padding: 15px 12px;
+        gap: 12px;
+    }
+
+    .btn-icon {
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+        font-size: 22px;
+    }
+
+    .btn-content strong {
+        font-size: 14px;
+    }
+
+    .btn-content small {
+        font-size: 12px;
+    }
+
+    .logout-section {
+        justify-content: center;
+    }
+
+    .logout-btn {
+        width: 100%;
+        text-align: center;
+    }
+}

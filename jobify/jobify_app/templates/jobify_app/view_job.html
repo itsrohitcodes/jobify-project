@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>View Job | Jobify</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'jobify_app/view_job.css' %}">
+</head>
+
+<body>
+
+    <div class="page-container">
+
+        <!-- Header -->
+        <header class="page-header">
+
+            <div class="header-content">
+
+                <h3 class="brand">JOBIFY <span>ADMINISTRATION</span></h3>
+
+                <p class="eyebrow">JOB MANAGEMENT</p>
+
+                <h1>Job <span>Overview.</span></h1>
+
+                <p class="header-description">
+                    Review job information, candidate applications and additional openings.
+                </p>
+
+            </div>
+
+        </header>
+
+        <main class="main-content">
+
+            <!-- Navigation -->
+            <nav class="navbar">
+
+                <a href="{% url 'open_update_job' job.id %}" class="nav-btn primary-btn">
+                    Edit This Job
+                </a>
+
+                <a href="{% url 'show_job' %}" class="nav-btn secondary-btn">
+                    All Posted Jobs
+                </a>
+
+                <a href="{% url 'admin_home' %}" class="nav-btn secondary-btn">
+                    Admin Dashboard
+                </a>
+
+            </nav>
+
+            <!-- Job Details -->
+            <section class="job-details">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">JOB INFORMATION</p>
+                        <h2>{{ job.job_title }}</h2>
+                        <p class="company-name">{{ job.company_name }}</p>
+                    </div>
+
+                    <span class="section-tag">JOB DETAILS</span>
+                </div>
+
+                <div class="details-grid">
+
+                    <div class="detail-item">
+                        <span>Job Role</span>
+                        <strong>{{ job.job_role }}</strong>
+                    </div>
+
+                    <div class="detail-item">
+                        <span>Location</span>
+                        <strong>{{ job.job_location }}</strong>
+                    </div>
+
+                    <div class="detail-item">
+                        <span>Salary / Package</span>
+                        <strong>{{ job.salary_package }}</strong>
+                    </div>
+
+                    <div class="detail-item">
+                        <span>Experience Required</span>
+                        <strong>{{ job.experience_required }}</strong>
+                    </div>
+
+                    <div class="detail-item full-width">
+                        <span>Required Skills</span>
+                        <strong>{{ job.required_skills }}</strong>
+                    </div>
+
+                    <div class="detail-item full-width description-item">
+                        <span>Job Description</span>
+                        <p>{{ job.job_description }}</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Candidate Applications -->
+            <section class="applications-section">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">CANDIDATE MANAGEMENT</p>
+                        <h2>Candidate Applications</h2>
+                        <p>Applications received for this job opportunity.</p>
+                    </div>
+                </div>
+
+                <div class="table-container">
+
+                    <div class="table-scroll">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Candidate Name</th>
+                                    <th>Email</th>
+                                    <th>Mobile</th>
+                                    <th>Location</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                {% for application in applications %}
+
+                                <tr>
+                                    <td class="candidate-name">
+                                        {{ application.candidate_name }}
+                                    </td>
+
+                                    <td>{{ application.email }}</td>
+
+                                    <td>{{ application.mobile }}</td>
+
+                                    <td>{{ application.location }}</td>
+                                </tr>
+
+                                {% empty %}
+
+                                <tr>
+                                    <td colspan="4" class="empty-message">
+                                        <div class="empty-icon">♙</div>
+                                        <h3>No Applications Yet</h3>
+                                        <p>No applications have been received for this job.</p>
+                                    </td>
+                                </tr>
+
+                                {% endfor %}
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Add New Tracker / Opening -->
+            <section class="tracker-section">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">ADDITIONAL OPPORTUNITIES</p>
+                        <h2>Add New Tracker / Opening</h2>
+                        <p>Enter the details for an additional role or opening.</p>
+                    </div>
+                </div>
+
+                <form method="POST" action="#">
+
+                    {% csrf_token %}
+
+                    <div class="tracker-grid">
+
+                        <div class="form-group">
+                            <label for="sub_role_title">Sub Role Title *</label>
+
+                            <input type="text"
+                                id="sub_role_title"
+                                name="sub_role_title"
+                                placeholder="Enter sub role title"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="package">Package *</label>
+
+                            <input type="text"
+                                id="package"
+                                name="package"
+                                placeholder="Enter package details"
+                                required>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="responsibilities">
+                                Responsibilities & Requirements *
+                            </label>
+
+                            <textarea id="responsibilities"
+                                name="responsibilities"
+                                rows="4"
+                                placeholder="Enter responsibilities and requirements"
+                                required></textarea>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="job_image">Job Image URL</label>
+
+                            <input type="url"
+                                id="job_image"
+                                name="job_image"
+                                placeholder="Enter job image URL">
+                        </div>
+
+                        <div class="remote-option full-width">
+
+                            <input type="checkbox"
+                                id="remote_work"
+                                name="remote_work">
+
+                            <label for="remote_work">
+                                Remote Work Permitted
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        Apply / Track Openings <span>→</span>
+                    </button>
+
+                </form>
+
+            </section>
+
+        </main>
+
+        <footer class="page-footer">
+            <p>© 2026 Jobify. All Rights Reserved.</p>
+            <p>Connecting Talent With Opportunities.</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sign Up - Jobify</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'jobify_app/signup.css' %}">
+</head>
+
+<body>
+
+    <!-- Main Container -->
+    <main class="page-container">
+
+        <!-- Left Branding Section -->
+        <section class="brand-section">
+
+            <div class="logo">Jobify<span>.</span></div>
+
+            <div class="brand-content">
+
+                <span class="welcome-label">JOIN JOBIFY</span>
+
+                <h1>
+                    Create Your
+                    <span>Future Today.</span>
+                </h1>
+
+                <p>
+                    Take the first step towards your dream career.
+                    Create your account and discover exciting
+                    opportunities waiting for you.
+                </p>
+
+            </div>
+
+            <div class="brand-decoration">
+                <div class="decoration-circle"></div>
+                <div class="decoration-circle small-circle"></div>
+                <span class="decoration-symbol">&#10022;</span>
+            </div>
+
+            <div class="brand-footer">
+                YOUR JOURNEY STARTS HERE.
+            </div>
+
+        </section>
+
+        <!-- Right Registration Section -->
+        <section class="signup-section">
+
+            <div class="container">
+
+                <div class="form-heading">
+
+                    <span class="form-label">GET STARTED</span>
+
+                    <h2>Create Your Account</h2>
+
+                    <p>Fill in your details to join Jobify.</p>
+
+                </div>
+
+                <form method="POST" action="{% url 'signup' %}">
+
+                    {% csrf_token %}
+
+                    <div class="input-group">
+                        <label for="username">Username</label>
+                        <input type="text" name="username" id="username"
+                               placeholder="Enter your username" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="password">Password</label>
+                        <input type="password" name="password" id="password"
+                               placeholder="Create a password" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" name="email" id="email"
+                               placeholder="Enter your email" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="mobile">Mobile</label>
+                        <input type="tel" name="mobile" id="mobile"
+                               placeholder="Enter your mobile number" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="address">Address</label>
+                        <textarea name="address" id="address"
+                                  placeholder="Enter your address" required></textarea>
+                    </div>
+
+                    <button type="submit" class="signup-btn">
+                        Create Account <span>&rarr;</span>
+                    </button>
+
+                </form>
+
+                <div class="form-links">
+
+                    <p>
+                        Already have an account?
+                        <a href="{% url 'open_signin' %}">Sign In</a>
+                    </p>
+
+                    <a href="{% url 'index' %}" class="home-link">
+                        &larr; Back to Home
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Jobify. All Rights Reserved.</p>
+        <p>Connecting Talent With Opportunities.</p>
+    </footer>
+
+</body>
+</html>

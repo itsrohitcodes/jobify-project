@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Dashboard | Jobify</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'jobify_app/admin.css' %}">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <h2 class="logo">JOBIFY<span>.</span></h2>
+
+            <p class="admin-label">ADMINISTRATION PANEL</p>
+
+            <h1>Hiring Dashboard</h1>
+
+            <p class="welcome-text">
+                Welcome, <strong>Admin</strong>!
+                <br>
+                Manage hiring drives, job notifications and applications.
+            </p>
+        </div>
+    </header>
+
+    <!-- Dashboard -->
+    <main class="container">
+
+        <div class="dashboard-heading">
+            <span class="section-label">OVERVIEW</span>
+            <h2>Admin Control Panel</h2>
+            <p>Choose an action to manage your Jobify platform.</p>
+        </div>
+
+        <div class="dashboard-actions">
+
+            <a class="dashboard-btn post-btn" href="{% url 'open_add_job' %}">
+                <span class="btn-icon">+</span>
+                <span class="btn-content">
+                    <strong>Post a New Job</strong>
+                    <small>Create and publish a new job notification.</small>
+                </span>
+                <span class="arrow">→</span>
+            </a>
+
+            <a class="dashboard-btn manage-btn" href="{% url 'show_job' %}">
+                <span class="btn-icon">▤</span>
+                <span class="btn-content">
+                    <strong>Manage Posted Jobs</strong>
+                    <small>View, update and delete job notifications.</small>
+                </span>
+                <span class="arrow">→</span>
+            </a>
+
+            <a class="dashboard-btn applications-btn" href="#">
+                <span class="btn-icon">♙</span>
+                <span class="btn-content">
+                    <strong>View Candidate Applications</strong>
+                    <small>Check applications submitted by candidates.</small>
+                </span>
+                <span class="arrow">→</span>
+            </a>
+
+        </div>
+
+        <div class="logout-section">
+            <a class="logout-btn" href="{% url 'signout' %}">
+                Logout <span>→</span>
+            </a>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Jobify. All Rights Reserved.</p>
+        <p>Connecting Talent With Opportunities.</p>
+    </footer>
+
+    {% include "jobify_app/chatbot_widget.html" with chat_role="Admin" chat_welcome="Welcome, Admin. Ask about job listings, application counts, or hiring activity." %}
+
+</body>
+</html>
