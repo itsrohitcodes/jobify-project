@@ -1,5 +1,6 @@
-from django.test import Client, TestCase
+from django.test import Client, TestCase, override_settings
 from django.urls import reverse
+from django.contrib.auth.hashers import check_password, make_password
 from unittest.mock import patch
 from urllib.error import URLError
 import json
@@ -44,25 +45,26 @@ class ArbeitnowIntegrationTests(TestCase):
         self.assertIn("Unable to load", error)
 
 
+@override_settings(PASSWORD_HASHERS=["django.contrib.auth.hashers.MD5PasswordHasher"])
 class JobifyChatbotTests(TestCase):
     def setUp(self):
         self.admin = Customer.objects.create(
             username="admin",
-            password="admin-password",
+            password=make_password("admin-password"),
             email="admin@example.com",
             mobile="1234567890",
             address="Admin address",
         )
         self.jobseeker = Customer.objects.create(
             username="rohit",
-            password="user-password",
+            password=make_password("user-password"),
             email="rohit@example.com",
             mobile="1234567891",
             address="User address",
         )
         self.other_customer = Customer.objects.create(
             username="other",
-            password="other-password",
+            password=make_password("other-password"),
             email="other@example.com",
             mobile="1234567892",
             address="Other address",
@@ -108,6 +110,26 @@ class JobifyChatbotTests(TestCase):
 
         self.assertRedirects(response, reverse("admin_home"))
         self.assertEqual(self.client.session["customer_id"], self.admin.pk)
+
+    def test_signup_hashes_password_and_user_can_sign_in(self):
+        response = self.client.post(
+            reverse("signup"),
+            {
+                "username": "new-user",
+                "password": "new-password",
+                "email": "new-user@example.com",
+                "mobile": "1234567893",
+                "address": "New user address",
+            },
+        )
+
+        customer = Customer.objects.get(username="new-user")
+        self.assertEqual(response.status_code, 200)
+        self.assertNotEqual(customer.password, "new-password")
+        self.assertTrue(check_password("new-password", customer.password))
+
+        response = self._login("new-user", "new-password")
+        self.assertRedirects(response, reverse("jobseeker_home", args=["new-user"]))
 
     @patch("jobify_app.chatbot_views.generate_answer", side_effect=lambda q, r, i, data: json.dumps(data))
     @patch(

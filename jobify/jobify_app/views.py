@@ -1,5 +1,6 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.http import HttpResponse
+from django.contrib.auth.hashers import check_password, make_password
 from .models import Customer, JobNotification
 from .models import SavedJob, AppliedJob
 from datetime import datetime
@@ -111,7 +112,7 @@ def signup(request):
         except:
             Customer.objects.create(
                 username=username,
-                password=password,
+                password=make_password(password),
                 email=email,
                 mobile=mobile,
                 address=address
@@ -131,7 +132,9 @@ def signin(request):
         username = request.POST.get('username')
         password = request.POST.get('password')
         try:
-            customer = Customer.objects.get(username=username, password=password)
+            customer = Customer.objects.get(username=username)
+            if not check_password(password, customer.password):
+                raise Customer.DoesNotExist
             request.session.cycle_key()
             request.session["customer_id"] = customer.pk
 
